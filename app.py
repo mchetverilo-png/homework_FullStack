@@ -50,14 +50,7 @@ def read():
     except (FileNotFoundError, json.JSONDecodeError):
         data = {}
 
-    html = "<h1>All Messages</h1>"
-    html += '<a href="/">Home</a> | <a href="/message">Send message</a><br><br>'
-    if not data:
-        html += "<p>No messages yet.</p>"
-    else:
-        for timestamp, msg in data.items():
-            html += f"<p><b>{msg['username']}</b> ({timestamp}): {msg['message']}</p>"
-    return html
+    return render_template('read.html', messages=data)
 
 
 @app.errorhandler(404)

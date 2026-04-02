@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Messages</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="/">Home</a>
+          <a class="nav-link text-light" href="/message">Send message</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container mt-3">
+      <h1>All Messages</h1>
+      {% if messages %}
+      <ul>
+        {% for time, msg in messages.items() %}
+        <li>
+          <b>{{ msg.username }}</b> <i>({{ time }})</i>: {{ msg.message }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No messages yet.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>
